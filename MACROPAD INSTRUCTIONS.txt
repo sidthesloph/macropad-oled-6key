@@ -1,0 +1,267 @@
+# MACROPAD INSTRUCTIONS
+
+---
+
+## 1. Getting into Vial
+
+To change what the macropad keys do, you’ll use **Vial**.
+
+1. Go to **https://vial.rocks** in your browser.
+2. Plug the macropad into your PC using the **rear USB-C port** (must be a **data** cable, not just power).
+3. Click **“Start Vial”**.
+4. When the browser asks to connect to a device, select **“3by2”** and click **Connect**.
+
+You are now in the keyboard layout editor for your macropad.
+
+---
+
+## 2. Vial Overview
+
+Vial has several tabs, but you only really need two:
+
+- **Keymap**
+- **Macros**
+
+### 2.1 Keymap tab
+
+The **Keymap** tab controls what each key actually does.
+
+Sub-tabs you’ll use most:
+
+- **basic** – letters, numbers, modifiers, function keys, etc.
+- **app, media and mouse** – volume, media keys, mouse controls, etc.
+- **macro** – assigns one of your macros to a key.
+
+Use these to map each of the 6 keys and the encoder press to whatever functions you want.
+
+### 2.2 Macros tab
+
+The **Macros** tab is where things get powerful.
+
+Here you can create actions that turn **many keypresses** into **one keypress**. Examples:
+
+- `Ctrl + C` / `Ctrl + V` as single keys.
+- Open apps or websites (Spotify, Chrome, Discord, etc.).
+- Chain multiple actions together with delays.
+
+Once a macro is created, you go back to the **Keymap → macro** sub-tab and assign that macro to a key on any layer.
+
+---
+
+## 3. Creating Macros
+
+When you click **“Add action”** inside a macro slot, you get 5 action types:
+
+1. **text** – types whatever you put in the box.
+2. **down** – holds a key (or combo) down.
+3. **up** – releases keys that were held with `down`.
+4. **tap** – press and release a key (or combo) quickly.
+5. **delay** – wait a certain amount of time (in **milliseconds**) before continuing.
+
+### 3.1 Action types (simple explanation)
+
+- **text**  
+  Types exactly what you write. Good for URLs, commands, or repeated phrases.
+
+- **down / up**  
+  - `down`: press and hold a key or key combo  
+  - `up`: release it  
+  Use these for things like `LGui + Up`, `Ctrl + Shift + Esc`, etc.
+
+- **tap**  
+  Same as pressing and releasing a key once. Most normal key uses can be done with `tap`.
+
+- **delay**  
+  Pauses the macro for a set time (e.g. `100 ms`, `1200 ms`, `2000 ms`).  
+  This is important when:
+  - Waiting for the Start menu to open
+  - Waiting for a program to fully launch
+  - Avoiding “outrunning” your PC with too-fast inputs
+
+---
+
+## 3.2 Example macro: open Spotify
+
+Let’s build a macro that opens **Spotify** and maximizes it.
+
+1. **Tap → LGui**  
+   - Add an action → change it to **tap**
+   - Click `+` → select **LGui** (Windows key)
+
+2. **Delay → 100 ms**  
+   - Add an action → **delay**
+   - Set to **100 ms**  
+   (Gives Windows time to open the Start menu)
+
+3. **Text → "Spotify"**  
+   - Add an action → **text**
+   - Type: `Spotify` (or the app name / URL you want to open)
+
+4. **Delay → ~1200 ms**  
+   - Add a delay of around **1200 ms**  
+   (This gives time for Windows search to find the app)  
+   > Note: This value depends on how fast your PC is. If the macro fails, increase it.
+
+5. **Tap → Enter**  
+   - Add an action → **tap**
+   - Key: **Enter**  
+   This confirms the search and launches the app.
+
+6. **Delay → ~2000 ms**  
+   - Add another delay (~**2000 ms**)  
+   (Wait for the app window to appear)
+
+7. **Down → LGui + Up**  
+   - Add an action → **down**
+   - Add two keys: **LGui** and **Up**  
+   (Windows shortcut to maximize window)
+
+8. **Up → LGui + Up**  
+   - Add an action → **up**
+   - Same keys: **LGui** + **Up**
+
+Now you have a macro that:
+
+- Opens the Start menu  
+- Types “Spotify”  
+- Presses Enter  
+- Waits for it to open  
+- Maximizes the window  
+
+…all from **one macropad key**.
+
+### 3.3 Saving macros (unlock mode!)
+
+When you click **Save** on a macro, Vial will ask you to put the keyboard into **unlock mode**.
+
+To do that:
+
+- Hold the **middle key on the top row**  
+  **and**  
+- The **first key on the bottom row (bottom left)**  
+
+Hold both at the same time until the progress bar fills. Then the macro will save.
+
+### 3.4 Copy-pasting macros
+
+You don’t need to rebuild every macro from scratch.
+
+- In the Macros tab, click **“Open text editor”** for a macro.
+- Copy everything inside.
+- Open the text editor of an empty macro slot.
+- Paste it and just change things like:
+  - The `text` string (app name / URL)
+  - Delay values if needed
+
+Instant new macro.
+
+---
+
+## 4. Layers (Multiple Keymaps in One)
+
+Layers let a keyboard act like it has more keys than it physically does.
+
+- Classic example: `1` vs `Shift + 1 = !`  
+  That’s basically one key doing two things depending on “layer”.
+
+### 4.1 Layers on this macropad
+
+- This macropad has **4 layers**: `0`, `1`, `2`, and `3`.
+- **Pressing down on the volume knob** cycles layers.
+- The small screen shows which **layer number** you’re on.
+
+### 4.2 Layer-switching in Vial
+
+In the **Keymap** tab you’ll use the `TO()` keycode:
+
+- `TO(1)` → jump to **Layer 1**
+- `TO(2)` → jump to **Layer 2**
+- `TO(3)` → jump to **Layer 3**
+- `TO(0)` → jump back to **Layer 0**
+
+Typical setup:
+
+- On **Layer 0**: a key is `TO(1)`
+- On **Layer 1**: a key is `TO(2)`
+- On **Layer 2**: a key is `TO(3)`
+- On **Layer 3**: a key is `TO(0)` (wraps back around)
+
+This macropad has:
+
+- **4 layers × 6 keys = 24 logical key positions**
+
+If you don’t want to use all 4 layers, just make the last one you care about jump back to `TO(0)`.
+
+### 4.3 Changing the knob behavior
+
+The **encoder knob** (rotation + press) is also configurable in Vial:
+
+- You can keep it as volume up/down + press-to-mute.
+- Or remap rotation/press to anything else, just like a normal key:
+  - Layer change, media control, macros, etc.
+
+---
+
+## 5. Changing OLED Animations (ESP32)
+
+The small OLED screen on the macropad is driven by a separate **ESP32** board using an Arduino sketch:
+
+`firmware_oled/macropad_oled_animation.ino`
+
+That file contains multiple `const unsigned char[] PROGMEM` arrays, one per frame.  
+The code loops through them to create the animation.
+
+You can replace the animation with your own.
+
+### 5.1 Power warning – two USB ports
+
+The macropad has **two distinct USB ports**:
+
+- Rear **USB-C** → powers the **keyboard controller** (Vial/macros).
+- Side **micro-USB** → powers the **ESP32 + OLED animation**.
+
+> **Never power both ports at the same time.**  
+> Always unplug the rear USB-C before plugging in the side micro-USB to flash the ESP32.
+
+### 5.2 What the animation expects
+
+Your new animation should:
+
+- Be **128×64 pixels**
+- Be **monochrome (1-bit)** – just black and white
+- Usually consist of a manageable number of frames (too many frames = big code and slow compile)
+
+### 5.3 Workflow: GIF → frames → bitmaps → code
+
+**Step 1 – Start with a GIF you like**
+
+- Find or make a GIF (ideally close to 128×64).
+- Keep it relatively simple; too detailed can look noisy on a tiny screen.
+
+**Step 2 – Split the GIF into frames**
+
+- Use any “GIF to frames” tool online.
+- Export as images (PNG is fine).
+- You’ll end up with: `frame_0.png`, `frame_1.png`, `frame_2.png`, etc.
+
+For *each* frame:
+
+- Resize/crop to **128×64**.
+- Convert to **pure black & white** (no grayscale).
+
+**Step 3 – Convert each frame into a C bitmap**
+
+Use a 1-bit image → C array converter online.  
+Export as something like:
+
+```c
+const unsigned char myFrame0 [] PROGMEM = { ... };
+
+
+
+
+
+
+
+
+
